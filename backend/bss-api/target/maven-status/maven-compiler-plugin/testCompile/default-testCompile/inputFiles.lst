@@ -1,0 +1,13 @@
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/coverage/CoverageNodeServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/customer/CustomerControllerTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/customer/CustomerServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/account/AccountServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/accounttype/AccountTypeControllerTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/product/ProductServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/subscription/SubscriptionServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/pricing/PriceListServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/servicedefinition/ServiceDefinitionControllerTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/servicedefinition/ServiceDefinitionServiceTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/accounttype/TestMappersConfig.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/account/AccountControllerTest.java
+/home/labadmin/projects/kilo-postgres/backend/bss-api/src/test/java/io/kilo/bss/accounttype/AccountTypeServiceTest.java

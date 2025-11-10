@@ -1,0 +1,66 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_DB: kilo_bss
+          POSTGRES_USER: kilo_bss
+          POSTGRES_PASSWORD: kilo_bss
+        options: >-
+          --health-cmd="pg_isready -U kilo_bss -d kilo_bss"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Wait for Postgres
+        run: |
+          for i in {1..30}; do
+            if pg_isready -h localhost -p 5432 -U kilo_bss; then
+              echo "Postgres is up"
+              break
+            fi
+            echo "Waiting for Postgres..."
+            sleep 2
+          done
+
+      - name: Build & test backend (unit)
+        working-directory: backend/bss-api
+        run: mvn -B -q -DskipTests=false test
+
+      - name: Package backend
+        if: success()
+        working-directory: backend/bss-api
+        run: mvn -B -q -DskipTests package
+
+  # Local act compatibility: allow running a lightweight pipeline via act
+  act-self-check:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print context
+        run: |
+          echo "Running via workflow_dispatch or act for local CI emulation."
