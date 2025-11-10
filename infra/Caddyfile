@@ -1,0 +1,33 @@
+{
+  auto_https off
+}
+
+:80 {
+  encode gzip
+
+  # Frontend (Nuxt) - placeholder, will be served from bss-portal dev/prod later
+  @frontend {
+    path /
+    path_regexp static ^/(?:_nuxt|assets|favicon\\.ico|index\\.html).*
+  }
+  handle @frontend {
+    respond "Kilo BSS Portal placeholder (Nuxt app not yet built)" 200
+  }
+
+  # Backend API proxy
+  @api path /api/*
+  handle @api {
+    reverse_proxy bss-api:8081
+  }
+
+  # Keycloak
+  @keycloak path /auth/*
+  handle @keycloak {
+    uri strip_prefix /auth
+    reverse_proxy keycloak:8080
+  }
+
+  handle {
+    respond "Kilo BSS Gateway" 200
+  }
+}

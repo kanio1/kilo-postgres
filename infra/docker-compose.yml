@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: kilo-bss-postgres
+    environment:
+      POSTGRES_DB: kilo_bss
+      POSTGRES_USER: kilo_bss
+      POSTGRES_PASSWORD: kilo_bss
+    ports:
+      - "5432:5432"
+    volumes:
+      - kilo-bss-postgres-data:/var/lib/postgresql/data
+    networks:
+      - kilo-bss-net
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.0
+    container_name: kilo-bss-keycloak
+    command:
+      - start-dev
+      - --http-port=8080
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_DB: dev-mem
+    ports:
+      - "8080:8080"
+    networks:
+      - kilo-bss-net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: kilo-bss-caddy
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    ports:
+      - "80:80"
+    depends_on:
+      - keycloak
+    networks:
+      - kilo-bss-net
+
+networks:
+  kilo-bss-net:
+    driver: bridge
+
+volumes:
+  kilo-bss-postgres-data:
